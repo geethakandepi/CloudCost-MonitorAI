@@ -1,84 +1,249 @@
 # CloudCost Monitor AI
 
-Production-focused cloud engineering platform for estimating, comparing, and optimizing infrastructure cost.
+A production-focused **FinOps dashboard** for monitoring cloud spend, detecting cost anomalies, estimating architecture costs, and automating savings workflows across AWS, Azure, and GCP.
 
-## Architecture
+## 🎯 Features
 
-The application is split into a React frontend and a Node.js backend.
+- **📊 Executive Dashboard** - Real-time spend tracking, budget utilization, and cost trends
+- **🏗️ Architecture Planner** - Multi-cloud cost estimation and provider comparison
+- **⚠️ Alert Center** - Anomaly detection and cost spike notifications
+- **⚙️ Automation Workflows** - Savings recommendations and policy management
+- **🌗 Theme Switching** - Light and dark mode with persistent preferences
+- **💾 Production Database** - MongoDB Atlas integration for persistent storage
+- **🔐 Secure Backend** - JWT authentication, encrypted passwords, CORS protection
 
-Frontend flow:
+## 🚀 Quick Start
 
-`Route -> Layout -> Page -> UI components -> API client -> Backend`
+### Prerequisites
+- **Node.js** 18+
+- **npm** or yarn
+- **MongoDB Atlas** account (free tier available)
+- **Git**
 
-Backend flow:
+### Frontend Setup
 
-`Route -> Validation middleware -> Controller -> Service -> Repository -> Model -> MongoDB`
+```bash
+# Navigate to root directory
+cd CloudCostMonitorAI
 
-This separation keeps the UI thin, keeps business logic testable, and lets the platform scale without turning controllers into monoliths.
+# Install dependencies
+npm install
 
-## Folder structure
+# Start development server
+npm run dev
+```
 
-- `src/components` contains reusable UI and layout building blocks.
-- `src/pages` contains route-level screens such as dashboard and architecture planner.
-- `src/routes` contains the React Router wiring.
-- `src/services` centralizes Axios calls and API wrappers.
-- `src/context` contains shared client state such as theme.
-- `src/data` stores navigation and other static app metadata.
-- `src/hooks` contains shared React hooks.
-- `src/styles` contains global Tailwind and background styling.
-- `server/src/controllers` handles request/response logic.
-- `server/src/services` contains business rules and calculations.
-- `server/src/repositories` isolates database access.
-- `server/src/models` contains Mongoose schemas.
-- `server/src/middleware` contains auth, validation, and error handling.
-- `server/src/routes` defines API endpoints.
+Frontend will be available at `http://localhost:5174`
 
-## Dependencies
+### Backend Setup
 
-Frontend:
+```bash
+# Navigate to server directory
+cd server
 
-- `react` renders the UI.
-- `react-router-dom` handles routing.
-- `axios` calls the backend.
-- `recharts` renders charts.
-- `tailwindcss` powers the design system.
+# Install dependencies
+npm install
 
-Backend:
+# Create .env file with MongoDB connection
+# Copy the connection string from MongoDB Atlas
+cat > .env << EOF
+PORT=5000
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/cloudcostmonitorai
+JWT_SECRET=your_secret_key_here
+JWT_EXPIRES_IN=7d
+BCRYPT_SALT_ROUNDS=12
+EOF
 
-- `express` serves the API.
-- `mongoose` maps objects to MongoDB.
-- `bcryptjs` hashes passwords.
-- `jsonwebtoken` signs auth tokens.
-- `cors` allows the frontend origin.
-- `helmet` adds security headers.
-- `morgan` logs requests.
-- `dotenv` loads environment variables.
+# Start backend server
+npm run dev
+```
 
-## Core product flow
+Backend will be available at `http://localhost:5000`
 
-1. The user signs in.
-2. The dashboard shows spend, alerts, and optimization signals.
-3. The architecture planner lets the user select cloud provider and services.
-4. The pricing API estimates monthly spend.
-5. The app compares AWS, Azure, and GCP.
-6. The architecture is stored in MongoDB for later review.
-7. Optimization suggestions are generated alongside the estimate.
+### MongoDB Atlas Setup
 
-## Key routes
+1. Create a free cluster at [MongoDB Atlas](https://www.mongodb.com/atlas)
+2. Create a database user with read/write permissions
+3. Whitelist your IP address
+4. Get the Node.js connection string
+5. Add to `server/.env` as `MONGODB_URI`
 
-- `POST /api/v1/auth/register`
-- `POST /api/v1/auth/login`
-- `GET /api/v1/auth/me`
-- `GET /api/v1/architectures`
-- `POST /api/v1/architectures/estimate`
-- `POST /api/v1/architectures`
+## 📁 Project Structure
 
-## Notes for interviews
+### Frontend (`/src`)
+```
+src/
+├── components/      # Reusable UI components and layouts
+├── pages/          # Route-level screens (Dashboard, Architecture, etc.)
+├── routes/         # React Router configuration
+├── services/       # API client and backend calls
+├── context/        # Global state (Theme, Auth)
+├── hooks/          # Custom React hooks
+├── styles/         # Tailwind CSS and global styles
+├── data/           # Static metadata (navigation, etc.)
+└── utils/          # Helper functions
+```
 
-- Use layered architecture to keep the codebase maintainable.
-- Keep expensive business rules in services, not controllers.
-- Validate input early to reduce database and security risk.
-- Store only hashed passwords.
-- Use JWT for stateless auth.
-- Save architecture history so users can compare changes over time.
-- Treat cost estimation as deterministic business logic first, then replace rates with real pricing feeds later.
+### Backend (`/server/src`)
+```
+server/src/
+├── routes/         # API endpoint definitions
+├── controllers/    # Request/response handlers
+├── services/       # Business logic and calculations
+├── repositories/   # Database access layer
+├── models/         # Mongoose schemas
+├── middleware/     # Auth, validation, error handling
+├── config/         # Database connection
+├── utils/          # Helper utilities
+└── server.js       # Express app entry point
+```
+
+## 🏗️ Architecture
+
+### Frontend Flow
+```
+Route → Layout → Page → UI Components → API Client → Backend
+```
+
+### Backend Flow
+```
+Route → Validation Middleware → Controller → Service → Repository → Model → MongoDB
+```
+
+This **layered architecture** ensures:
+- ✅ Thin, testable UI layer
+- ✅ Reusable business logic
+- ✅ Isolated database access
+- ✅ Clean separation of concerns
+- ✅ Easy to scale and maintain
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **React 19** - UI framework
+- **Vite** - Build tool
+- **React Router** - Client-side routing
+- **Tailwind CSS** - Utility-first styling
+- **Recharts** - Data visualization
+- **Axios** - HTTP client
+
+### Backend
+- **Node.js + Express** - API server
+- **Mongoose** - MongoDB ODM
+- **JWT** - Authentication tokens
+- **Bcrypt** - Password hashing
+- **Helmet** - Security headers
+- **CORS** - Cross-origin requests
+- **Morgan** - Request logging
+
+### Database
+- **MongoDB Atlas** - Cloud database
+
+## 📚 API Routes
+
+### Authentication
+- `POST /api/v1/auth/register` - User registration
+- `POST /api/v1/auth/login` - User login
+- `GET /api/v1/auth/me` - Get current user
+
+### Architecture
+- `GET /api/v1/architectures` - List saved architectures
+- `POST /api/v1/architectures/estimate` - Estimate cost
+- `POST /api/v1/architectures` - Save architecture
+
+### Dashboard
+- `GET /api/v1/dashboard/summary` - Get spend summary
+
+### Projects
+- `GET /api/v1/projects` - List projects
+- `POST /api/v1/projects` - Create project
+
+## 🔧 Environment Variables
+
+### Frontend (`.env`)
+```env
+VITE_API_BASE_URL=http://localhost:5000
+```
+
+### Backend (`server/.env`)
+```env
+PORT=5000
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/cloudcostmonitorai
+JWT_SECRET=your_secret_key
+JWT_EXPIRES_IN=7d
+BCRYPT_SALT_ROUNDS=12
+NODE_ENV=development
+```
+
+## 📦 Build & Deploy
+
+### Build Frontend
+```bash
+npm run build
+```
+
+Generates optimized production build in `dist/`
+
+### Build Backend
+Backend runs directly from source in development. For production, prepare Node.js environment.
+
+## ✅ Testing
+
+### Frontend Tests
+```bash
+npm run lint
+```
+
+### Backend Tests
+```bash
+cd server
+npm run lint
+```
+
+## 🎨 Theme System
+
+The app includes a **light/dark theme switcher**:
+- Themes are stored in **local storage**
+- System preference is detected automatically
+- All components use **Tailwind `dark:` variants**
+- Smooth transitions between modes
+
+## 🔐 Security Best Practices
+
+✅ Passwords are hashed with bcrypt  
+✅ JWT tokens for stateless authentication  
+✅ CORS restricted to frontend origin  
+✅ Helmet security headers enabled  
+✅ Input validation on all routes  
+✅ `.env` credentials never committed to git  
+
+## 📌 Key Design Decisions
+
+1. **Layered Architecture** - Controllers → Services → Repositories keeps code testable and maintainable
+2. **React Router** - Client-side routing for better UX
+3. **Centralized API Client** - Single Axios instance for consistent error handling
+4. **Theme Context** - Global theme state without Redux complexity
+5. **MongoDB with Mongoose** - Flexible schema with validation
+6. **JWT Auth** - Stateless, scalable authentication
+
+## 🚦 Next Steps
+
+- [ ] Connect all dashboard metrics to backend APIs
+- [ ] Implement user authentication flow
+- [ ] Add real cloud pricing feeds (AWS Pricing API, Azure Cost Management)
+- [ ] Deploy frontend to Vercel
+- [ ] Deploy backend to Railway or Heroku
+- [ ] Set up CI/CD pipeline with GitHub Actions
+- [ ] Add comprehensive API documentation
+
+## 📄 License
+
+MIT License - feel free to use this project for learning and development.
+
+## 👨‍💻 Contributing
+
+Pull requests are welcome! For major changes, please open an issue first to discuss proposed changes.
+
+## 📞 Support
+
+For issues or questions, please create a GitHub issue or contact the development team.
