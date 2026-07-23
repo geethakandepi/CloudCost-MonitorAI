@@ -14,14 +14,14 @@ export function AlertsPage() {
       <SectionHeading
         eyebrow="Alert center"
         title="Anomalies and exceptions"
-        description="This page is intentionally simple now, but it is already wired for a future API-backed alert feed."
+        description="Review the cost spikes, policy breaches, and optimization opportunities that need operator attention."
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
         {alerts.map((alert) => (
           <Card key={alert.title}>
             <Badge tone={alert.tone}>{alert.title}</Badge>
-            <p className="mt-4 text-sm leading-6 text-slate-300">{alert.detail}</p>
+            <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">{alert.detail}</p>
           </Card>
         ))}
       </div>

@@ -26,17 +26,17 @@ export function AutomationPage() {
       <SectionHeading
         eyebrow="Automation"
         title="Savings workflows"
-        description="Keep operational actions separated from the dashboard so the frontend stays maintainable as the product grows."
+        description="Operational actions stay organized here so the system can automate cost savings without manual overload."
       />
 
       <div className="grid gap-4 lg:grid-cols-3">
         {workflows.map((workflow) => (
           <Card key={workflow.title}>
             <div className="flex items-start justify-between gap-3">
-              <h3 className="text-lg font-semibold text-white">{workflow.title}</h3>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{workflow.title}</h3>
               <Badge tone={workflow.status === 'Active' ? 'success' : 'neutral'}>{workflow.status}</Badge>
             </div>
-            <p className="mt-4 text-sm leading-6 text-slate-300">{workflow.detail}</p>
+            <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">{workflow.detail}</p>
           </Card>
         ))}
       </div>
